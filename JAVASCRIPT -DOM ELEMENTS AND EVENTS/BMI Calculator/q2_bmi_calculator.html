@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BMI Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif;
+  }
+  .card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .header {
+    background: #00b4d8;
+    padding: 24px 28px;
+  }
+  .header h2 { color: white; font-size: 1.3rem; font-weight: 700; }
+  .header p { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin-top: 4px; }
+  .body { padding: 28px; display: flex; gap: 24px; align-items: center; }
+  .inputs { flex: 1; }
+  .field { margin-bottom: 20px; }
+  label { display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: 400; }
+  .input-wrap { display: flex; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 8px; transition: border-color 0.2s; }
+  .input-wrap:focus-within { border-color: #00b4d8; }
+  input[type="number"] {
+    border: none; outline: none; font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem; font-weight: 600; color: #222;
+    width: 100%; background: transparent;
+  }
+  span.unit { font-size: 0.9rem; color: #aaa; font-weight: 400; }
+  .result { text-align: center; }
+  .bmi-val { font-size: 3.5rem; font-weight: 700; line-height: 1; }
+  .bmi-label { font-size: 0.9rem; color: #888; margin-top: 4px; }
+  .underweight { color: #3498db; }
+  .normal { color: #2ecc71; }
+  .overweight { color: #f39c12; }
+  .obese { color: #e74c3c; }
+  .empty { color: #ccc; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Body mass index (BMI)</h2>
+    <p>A measure of body fat in adults</p>
+  </div>
+  <div class="body">
+    <div class="inputs">
+      <div class="field">
+        <label>Weight</label>
+        <div class="input-wrap">
+          <input type="number" id="weight" placeholder="80" onkeyup="calcBMI()">
+          <span class="unit">kg</span>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Height</label>
+        <div class="input-wrap">
+          <input type="number" id="height" placeholder="170" onkeyup="calcBMI()">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="result">
+      <div class="bmi-val empty" id="bmiVal">—</div>
+      <div class="bmi-label" id="bmiLabel">BMI</div>
+    </div>
+  </div>
+</div>
+<script>
+  function calcBMI() {
+    const w = parseFloat(document.getElementById('weight').value);
+    const h = parseFloat(document.getElementById('height').value);
+    const valEl = document.getElementById('bmiVal');
+    const lblEl = document.getElementById('bmiLabel');
+    if (!w || !h || h <= 0) { valEl.textContent = '—'; valEl.className = 'bmi-val empty'; lblEl.textContent = 'BMI'; return; }
+    const hm = h / 100;
+    const bmi = (w / (hm * hm)).toFixed(1);
+    valEl.textContent = bmi;
+    let cat, cls;
+    if (bmi < 18) { cat = 'Underweight BMI'; cls = 'underweight'; }
+    else if (bmi <= 25) { cat = 'Normal BMI'; cls = 'normal'; }
+    else if (bmi <= 30) { cat = 'Overweight BMI'; cls = 'overweight'; }
+    else { cat = 'Obese BMI'; cls = 'obese'; }
+    valEl.className = 'bmi-val ' + cls;
+    lblEl.textContent = cat;
+  }
+</script>
+</body>
+</html>
